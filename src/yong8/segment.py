@@ -11,7 +11,7 @@ class AbsConstraintSegment(ConstraintPath):
 		points = []
 		points.append(self.getVarStartPoint())
 		for i in range(self.numOfMiddle):
-			t = i / (self.numOfMiddle+1)
+			t = (i+1) / (self.numOfMiddle+1)
 			midPoint = self.getPointAt(t)
 			points.append(midPoint)
 		points.append(self.getVarEndPoint())
@@ -92,7 +92,7 @@ class BaseConstraintBeelineSegment(AbsConstraintSegment):
 		return self.params[1]
 
 	def getVarVector(self):
-		return (self.getVarVectorX(), getVarVectorY())
+		return (self.getVarVectorX(), self.getVarVectorY())
 
 	def appendVariablesTo(self, problem):
 		super().appendVariablesTo(problem)

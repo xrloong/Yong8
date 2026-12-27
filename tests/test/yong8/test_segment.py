@@ -22,6 +22,27 @@ class ConstraintSegmentTestCase(BaseTestCase):
 		segmentFactory = injector.get(SegmentFactory)
 		self.assertIsNotNone(segmentFactory)
 
+	def testBeelineSegmentVector(self):
+		segmentFactory = self.getInjector().get(SegmentFactory)
+		s = segmentFactory.generateBeelineSegment_PP()
+
+		x, y = s.getVarVector()
+		self.assertIs(x, s.getVarVectorX())
+		self.assertIs(y, s.getVarVectorY())
+
+	def testQCurveExtremeCandidatePoints(self):
+		s = BaseConstraintQCurveSegment()
+		values = {
+			s.getVarStartX().getSymExpr(): 0,
+			s.getVarControlX().getSymExpr(): 80,
+			s.getVarEndX().getSymExpr(): 60,
+		}
+
+		points = s.getExtremeCandidatePoints()
+		xs = [float(x.getSymExpr().subs(values)) for x, y in points]
+		self.assertEqual(len(xs), 6)
+		self.assertSequenceAlmostEqual(xs, (0, 28, 48, 60, 64, 60))
+
 	def testQCurveSegment(self):
 		injector = self.getInjector()
 
